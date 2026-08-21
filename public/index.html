@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mentoria Gustagoat · Aplicação</title>
+  <meta name="description" content="Aplicação para a mentoria. Vagas limitadas. Seleção por encaixe." />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&family=Newsreader:ital,opsz,wght@1,18..72,400;1,18..72,500&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- honeypot anti-bot -->
+  <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"
+         style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;" />
+
+  <header class="bar">
+    <span class="lock">
+      <span class="wm" id="wm">MENTORIA <em>GUSTAGOAT.</em></span>
+      <span class="seal" id="seal">INFOAPPS · MICRO-SAAS · VIBECODING</span>
+    </span>
+    <div class="bar-r" id="barR"></div>
+    <div class="pbar"><span class="pfill" id="pfill"></span></div>
+  </header>
+
+  <button class="back" id="back" aria-label="Voltar" hidden>
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+
+  <main class="stage" id="stage"></main>
+
+  <footer class="foot" id="foot">
+    <div class="q" id="footq">Não é um curso. <b>É uma sala de máquinas.</b></div>
+    <div class="pg" id="pg">01 / 12</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

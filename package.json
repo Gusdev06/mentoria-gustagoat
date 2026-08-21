@@ -1,0 +1,15 @@
+{
+  "name": "mentoria-gustagoat",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Funil de aplicação da mentoria + painel de leads",
+  "scripts": {
+    "dev": "node dev.js",
+    "qa": "node _qa/integracao.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4"
+  },
+  "engines": { "node": ">=22.5" }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dados/
+.vercel/
+.DS_Store
+
+# código-fonte do site do Pablo, guardado só pra consulta local.
+# não é nosso pra republicar — fica fora do repo público.
+_reference/
+
+# screenshots e logs de teste
+_qa/shots/
+*.log

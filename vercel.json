@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/api/partial", "destination": "/api/receber" },
+    { "source": "/api/submit",  "destination": "/api/receber" },
+    { "source": "/painel",      "destination": "/api/painel" },
+    { "source": "/painel/:caminho*", "destination": "/api/painel" }
+  ]
+}

@@ -1,0 +1,15 @@
+import { chromium } from '/Users/gustagoat/Documents/AIS-OS/projects/website-clones/node_modules/playwright/index.mjs';
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport:{width:390,height:844}, deviceScaleFactor:2, isMobile:true });
+await page.goto('http://127.0.0.1:8127/', { waitUntil:'networkidle' });
+await page.waitForTimeout(1200);
+await page.screenshot({ path: new URL('./shots/m1-primeira-etapa.png', import.meta.url).pathname });
+await page.fill('#f','Gustavo Teste'); await page.keyboard.press('Enter'); await page.waitForTimeout(400);
+await page.fill('#f','11999998888'); await page.keyboard.press('Enter'); await page.waitForTimeout(400);
+await page.fill('#f','g@t.com'); await page.keyboard.press('Enter'); await page.waitForTimeout(400);
+await page.fill('#f','@g'); await page.keyboard.press('Enter'); await page.waitForTimeout(400);
+await page.fill('#f',''); await page.keyboard.press('Enter'); await page.waitForTimeout(900);
+await page.screenshot({ path: new URL('./shots/m2-escolha.png', import.meta.url).pathname });
+const overflow = await page.evaluate(()=>document.documentElement.scrollWidth > window.innerWidth);
+console.log('estoura horizontal no mobile:', overflow);
+await browser.close();
