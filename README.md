@@ -114,5 +114,9 @@ anti-lixo ok, sem estouro no mobile, zero erro de JS. Aplicação completa camin
 recusa caminho B, abandono no meio e bot no honeypot — todos tratados como esperado.
 Painel: contadores certos, rótulos legíveis, CSV exportando, senha barrando 401/503.
 
-⚠️ O driver Postgres ainda não foi exercitado — não havia Postgres nesta máquina pra
-testar. Precisa ser verificado no primeiro deploy, depois de conectar o Neon.
+O driver Postgres roda o mesmo teste contra o Neon real e dá resultado idêntico ao
+SQLite, incluindo o apagar. Pra exercitar o caminho de produção localmente:
+
+```bash
+PAINEL_SENHA='...' node --env-file=.env.local dev.js   # DATABASE_URL presente → postgres
+```

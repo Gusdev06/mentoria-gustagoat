@@ -10,3 +10,5 @@ _reference/
 # screenshots e logs de teste
 _qa/shots/
 *.log
+.vercel
+.env*
