@@ -248,19 +248,6 @@ const CONFIG = {
     });
   }
 
-  // rejeita "asdasd" nas perguntas dissertativas
-  function looksReal(val){
-    const t = (val||'').trim();
-    if(t.replace(/\s+/g,'').length < 8) return false;
-    const vowel = /[aeiouáéíóúâêôãõàü]/i, cons = /[bcdfghjklmnpqrstvwxyzç]/i;
-    return t.split(/\s+/).filter(w=>w.length>=2).some(w=>{
-      const lw = w.toLowerCase();
-      if(!vowel.test(lw) || !cons.test(lw)) return false;
-      if(/^(.)\1+$/.test(lw)) return false;
-      return (lw.match(/[a-záéíóúâêôãõàüç]/g)||[]).length >= 3;
-    });
-  }
-
   function trySubmit(q, i, f){
     const val = (f.value||'').trim();
     const fw = document.getElementById('fw'), err = document.getElementById('err');
@@ -268,8 +255,6 @@ const CONFIG = {
 
     if(q.required && !val) return fail('Esse campo é obrigatório.');
     if(q.type === 'email' && val && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val)) return fail('E-mail inválido.');
-    if(q.type === 'tel' && val.replace(/\D/g,'').length < 10) return fail('Informe um WhatsApp válido com DDD.');
-    if(q.type === 'longtext' && val && !looksReal(val)) return fail('Conta um pouco mais, com suas palavras 🙂');
 
     fw.classList.remove('err'); err.textContent = '';
     answers[q.id] = val;

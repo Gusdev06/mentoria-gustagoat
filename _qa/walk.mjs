@@ -26,7 +26,7 @@ const texto = async v => {
 };
 
 await texto('Gustavo Teste');                 // 01 nome
-await texto('11999998888');                   // 02 whatsapp
+await texto('9999');                          // 02 whatsapp curto: sem mínimo, passa
 await texto('gusta@teste.com');               // 03 email
 await texto('@gustagoat.ai');                 // 04 instagram
 await texto('');                              // 05 indicação (opcional)
@@ -50,14 +50,9 @@ await page.waitForTimeout(500);
 console.log('etapa no 1o longtext →', await etapa());
 await shot('03-longtext');
 
-// 09 projeto — valida a rejeição de lixo antes de aceitar texto real
-await page.fill('#f', 'asdasd');
-await page.keyboard.press('Enter');
-await page.waitForTimeout(300);
-console.log('erro no texto-lixo →', JSON.stringify(await page.locator('#err').textContent()));
-await shot('04-erro-validacao');
-
-await texto('Um micro-SaaS de agendamento para barbearias, cobrando mensalidade.');
+// 09 projeto — sem mínimo: resposta curta tem que passar direto
+await texto('sei la');
+console.log('resposta curta "sei la" →', await etapa(), '(passou, sem mínimo)');
 await texto('Colocar o primeiro produto pago no ar e conseguir 10 clientes.'); // 10 destravar
 
 // 11 decisor
@@ -72,9 +67,8 @@ await page.locator('.choice[data-i="0"]').click();
 await page.waitForTimeout(1200);
 await shot('06-final-A');
 
-const salvo = await page.evaluate(() => JSON.parse(localStorage.getItem('mg_aplicacoes') || '[]'));
-console.log('\naplicações salvas:', salvo.length);
-console.log(JSON.stringify(salvo[0], null, 2));
+// o localStorage aqui é só o plano B de quando o servidor cai;
+// quem confere a gravação de verdade é o _qa/integracao.mjs
 console.log('\nbarra final:', (await page.locator('#barR').textContent()).trim());
 console.log('rodapé escondido:', await page.locator('#foot').evaluate(el => getComputedStyle(el).display === 'none'));
 console.log('\nerros de JS:', erros.length ? erros : 'nenhum');

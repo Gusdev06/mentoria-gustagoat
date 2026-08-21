@@ -109,8 +109,8 @@ node _qa/walk.mjs                            # só o funil: 12 etapas, atalhos, 
 node _qa/mobile.mjs                          # checa 390px
 ```
 
-Última execução (driver SQLite): abre na etapa 01, 12 etapas ok, atalhos ok, validação
-anti-lixo ok, sem estouro no mobile, zero erro de JS. Aplicação completa caminho A,
+Última execução (driver SQLite): abre na etapa 01, 12 etapas ok, atalhos ok, resposta
+curta passa nos campos de texto, sem estouro no mobile, zero erro de JS. Aplicação completa caminho A,
 recusa caminho B, abandono no meio e bot no honeypot — todos tratados como esperado.
 Painel: contadores certos, rótulos legíveis, CSV exportando, senha barrando 401/503.
 
