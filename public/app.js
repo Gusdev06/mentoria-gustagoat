@@ -71,8 +71,8 @@ const CONFIG = {
       ] },
 
     { id:'projeto', type:'longtext', required:true,
-      title:'Que produto você quer colocar <em>no ar?</em>',
-      help:'Infoapp, micro-SaaS, ferramenta... Seja específico: pra quem é e que problema resolve.',
+      title:'O que você quer <em>construir?</em>',
+      help:'Se já tem a ideia, seja específico: pra quem é e que problema resolve. Se ainda não tem ideia nenhuma, tudo bem — escreve com o que você trabalha hoje, o que sabe fazer, ou onde você já viu gente sofrendo com algum problema. A ideia a gente acha junto.',
       placeholder:'Escreva aqui...' },
 
     { id:'destravar', type:'longtext', required:true,
