@@ -1,4 +1,7 @@
 {
+  "functions": {
+    "api/painel.js": { "includeFiles": "lib/**" }
+  },
   "rewrites": [
     { "source": "/api/partial", "destination": "/api/receber" },
     { "source": "/api/submit",  "destination": "/api/receber" },
