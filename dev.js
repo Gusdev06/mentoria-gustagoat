@@ -5,7 +5,6 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import receber from './api/receber.js';
-import formulario from './api/formulario.js';
 import painel from './api/painel.js';
 import { nomeDoDriver } from './lib/db.js';
 
@@ -21,7 +20,6 @@ createServer(async (req, res) => {
   const rota = new URL(req.url, 'http://x').pathname;
 
   if(rota === '/api/partial' || rota === '/api/submit') return receber(req, res);
-  if(rota === '/api/formulario') return formulario(req, res);
   if(rota === '/painel' || rota.startsWith('/painel/')) return painel(req, res);
 
   const arquivo = join(PUBLIC, normalize(rota === '/' ? '/index.html' : rota).replace(/^(\.\.[/\\])+/, ''));
