@@ -3,10 +3,12 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { listar, resumo, apagar } from '../lib/db.js';
+import * as formularios from '../lib/formularios.js';
 import { autorizado, corpo } from '../lib/auth.js';
 import { csv } from '../lib/campos.js';
 
 const PAGINA = join(import.meta.dirname, '../lib/painel.html');
+const PAGINA_EMPRESAS = join(import.meta.dirname, '../lib/painel-empresas.html');
 
 export default async function handler(req, res){
   if(!autorizado(req, res)) return;
@@ -18,6 +20,16 @@ export default async function handler(req, res){
   };
 
   try{
+    if(rota.startsWith('/painel/empresas')){
+      if(rota.endsWith('/dados.json')) return json(await formularios.listar());
+      if(req.method === 'POST' && rota.endsWith('/apagar')){
+        const { cid } = await corpo(req);
+        return json({ ok: true, apagadas: await formularios.apagar(cid) });
+      }
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      return res.end(await readFile(PAGINA_EMPRESAS));
+    }
+
     if(rota.endsWith('/dados.json')){
       return json({ resumo: await resumo(), aplicacoes: await listar() });
     }
